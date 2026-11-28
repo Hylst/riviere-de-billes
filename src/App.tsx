@@ -9,7 +9,13 @@ import './App.css';
 const App: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<RiviereGame | null>(null);
-  const [dimensions, setDimensions] = useState({ width: 1000, height: 750 });
+  const [dimensions, setDimensions] = useState(() => {
+    if (typeof window === 'undefined') return { width: 1000, height: 750 };
+    return {
+      width: Math.min(window.innerWidth - 32, 1100),
+      height: Math.min(window.innerHeight - 140, 800),
+    };
+  });
   const [isMuted, setIsMuted] = useState(false);
   const [showOnboarding, setShowOnboarding] = useState(true);
   const [score, setScore] = useState(0);
