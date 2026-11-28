@@ -129,12 +129,14 @@ const App: React.FC = () => {
           )}
           <button
             onClick={handleMuteToggle}
+            aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
             className="px-3 py-2 bg-purple-900/60 hover:bg-purple-800/80 text-white rounded-lg border border-purple-600/50 transition-all font-['Orbitron'] text-sm flex items-center gap-2"
           >
             {isMuted ? '🔇' : '🔊'} <span className="hidden sm:inline">{isMuted ? 'Son coupé' : 'Son activé'}</span>
           </button>
           <button
             onClick={handleFullscreen}
+            aria-label="Plein écran"
             className="px-3 py-2 bg-purple-900/60 hover:bg-purple-800/80 text-white rounded-lg border border-purple-600/50 transition-all font-['Orbitron'] text-sm flex items-center gap-2"
           >
             ⛶ <span className="hidden sm:inline">Plein écran</span>
