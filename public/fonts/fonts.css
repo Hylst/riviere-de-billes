@@ -1,0 +1,15 @@
+/* Polices auto-hebergees, sous-ensemble latin. */
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./orbitron-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Russo One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./russo-one-normal.woff2") format("woff2");
+}
