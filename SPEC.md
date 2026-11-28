@@ -1,4 +1,4 @@
-# Zuma Marble Blast - Jeu de Billes Style Zuma
+# Rivière de Billes - Jeu de Billes à Aligner
 
 ## Concept & Vision
 Un jeu d'arcade hypnotique où les joueurs doivent défendre contre un flux endless de billes colorées avançant le long d'une piste sinueuse vers un trou noir. Le jeu capture la boucle addictive du "bubble shooter" avec des réactions en chaîne satisfaisantes, des moments tendus, et la joie primitive de voir des chaînes colorées exploiter en séquence. L'esthétique évoque un temple ancien mystique rencontre l'arcade néon.
@@ -90,7 +90,7 @@ Un jeu d'arcade hypnotique où les joueurs doivent défendre contre un flux endl
 | 2 | Apprentissage | Moyenne | 5 | 4 | 1000 pts |
 | 3 | Défi | Rapide | 6 | 4 | 2000 pts |
 | 4 | Expert | Très rapide | 7 | 3 | 3500 pts |
-| 5 | Maître Zuma | Extrême | 7 | 3 | 5000 pts |
+| 5 | Maître des Billes | Extrême | 7 | 3 | 5000 pts |
 
 ## Design Language
 
