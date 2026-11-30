@@ -70,7 +70,7 @@ const App: React.FC = () => {
         gameRef.current.destroy();
       }
     };
-  }, [dimensions]);
+  }, [dimensions.width, dimensions.height]);
 
   const handleOnboardingComplete = () => {
     setShowOnboarding(false);
@@ -134,6 +134,14 @@ const App: React.FC = () => {
             </button>
           )}
           <button
+            onClick={() => gameRef.current?.swapColors()}
+            aria-label="Échanger les couleurs"
+            title="Échanger les couleurs"
+            className="px-3 py-2 bg-purple-900/60 hover:bg-purple-800/80 text-white rounded-lg border border-purple-600/50 transition-all font-['Orbitron'] text-sm flex items-center gap-2"
+          >
+            🔄 <span className="hidden sm:inline">Échanger</span>
+          </button>
+          <button
             onClick={handleMuteToggle}
             aria-label={isMuted ? 'Activer le son' : 'Couper le son'}
             className="px-3 py-2 bg-purple-900/60 hover:bg-purple-800/80 text-white rounded-lg border border-purple-600/50 transition-all font-['Orbitron'] text-sm flex items-center gap-2"
@@ -175,9 +183,9 @@ const App: React.FC = () => {
 
       {/* Bottom info */}
       <div className="relative z-10 mt-4 flex flex-wrap items-center justify-center gap-6 text-purple-300/50 text-xs font-['Orbitron']">
-        <span className="flex items-center gap-1">🖱️ Viser + Clic</span>
+        <span className="flex items-center gap-1">👆 / 🖱️ Viser + Tirer</span>
         <span className="flex items-center gap-1">⌨️ Flèches pour viser</span>
-        <span className="flex items-center gap-1">🔄 ESPACE/Cliquer-droit pour échanger</span>
+        <span className="flex items-center gap-1">🔄 Bouton, ESPACE ou clic droit pour échanger</span>
         <span className="flex items-center gap-1">⏸️ ÉCHAP pour pause</span>
       </div>
 

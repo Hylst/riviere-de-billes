@@ -66,6 +66,7 @@ export class RiviereGame {
   keys: Set<string> = new Set();
   mouseDown: boolean = false;
   callbacks: GameCallbacks;
+  inputController: AbortController = new AbortController();
 
   constructor(canvas: HTMLCanvasElement, callbacks: GameCallbacks) {
     this.canvas = canvas;
@@ -140,6 +141,8 @@ export class RiviereGame {
   }
 
   setupInput() {
+    const signal = this.inputController.signal;
+
     this.canvas.addEventListener('mousemove', (e) => {
       const rect = this.canvas.getBoundingClientRect();
       this.mouseX = e.clientX - rect.left;
@@ -147,22 +150,22 @@ export class RiviereGame {
       if (this.gameState === 'playing') {
         this.shooterAngle = Math.atan2(this.mouseY - this.shooterY, this.mouseX - this.shooterX);
       }
-    });
+    }, { signal });
 
     this.canvas.addEventListener('mousedown', (e) => {
       this.mouseDown = true;
       audioController.init();
       audioController.playClick();
       this.handleClick(e.button === 2);
-    });
+    }, { signal });
 
     this.canvas.addEventListener('mouseup', () => {
       this.mouseDown = false;
-    });
+    }, { signal });
 
     this.canvas.addEventListener('contextmenu', (e) => {
       e.preventDefault();
-    });
+    }, { signal });
 
     document.addEventListener('keydown', (e) => {
       this.keys.add(e.code);
@@ -183,11 +186,11 @@ export class RiviereGame {
         this.lastTime = performance.now();
         this.gameLoop();
       }
-    });
+    }, { signal });
 
     document.addEventListener('keyup', (e) => {
       this.keys.delete(e.code);
-    });
+    }, { signal });
   }
 
   handleClick(isRightClick: boolean) {
@@ -1474,6 +1477,7 @@ export class RiviereGame {
   }
 
   destroy() {
+    this.inputController.abort();
     cancelAnimationFrame(this.animationId);
     audioController.stopBGM();
   }
