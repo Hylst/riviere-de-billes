@@ -190,7 +190,7 @@ const App: React.FC = () => {
       </div>
 
       <p className="relative z-10 mt-2 text-purple-400/40 text-xs font-['Orbitron']">
-        Créé par Hylst - Geoffroy avec l'aide d'une IA
+        Créé par Hylst - Geoffroy avec l'aide d'une IA · Graphismes générés par IA
       </p>
 
       {/* Onboarding */}
